@@ -1,0 +1,204 @@
+/* A calm, high-contrast stage for questions projected across the room. */
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #103c32;
+  color: #172d25;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(253, 218, 144, .18) 0 2px, transparent 3px),
+    radial-gradient(circle at 87% 27%, rgba(253, 218, 144, .19) 0 3px, transparent 4px),
+    radial-gradient(circle at 74% 76%, rgba(253, 218, 144, .15) 0 2px, transparent 3px),
+    linear-gradient(145deg, #164e3b 0%, #103c32 48%, #0b2c2a 100%);
+}
+
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .52; }
+:focus-visible { outline: 4px solid #e7a53f; outline-offset: 4px; }
+
+.page-shell {
+  width: min(100% - 3rem, 1160px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0 1.75rem;
+  color: #fff8e8;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3.5rem;
+  height: 3.5rem;
+  border: 2px solid #e8bd69;
+  border-radius: 50%;
+  color: #f7cc73;
+  font-size: 2rem;
+}
+.eyebrow, .round-label, .section-label {
+  margin: 0;
+  font-size: .83rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.eyebrow { color: #f5d38e; }
+h1 { margin: .1rem 0 0; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; }
+.header-star { margin-left: auto; color: #f5d38e; font-size: 2.6rem; }
+main { flex: 1; display: flex; align-items: center; padding-bottom: 2rem; }
+
+.quiz-card {
+  width: 100%;
+  overflow-wrap: anywhere;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border: 3px solid #e8bd69;
+  border-radius: 1.6rem;
+  background: #fffaf0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .2), inset 0 0 0 7px #fffaf0, inset 0 0 0 9px #e9ddc7;
+}
+.quiz-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem 1.5rem;
+}
+.round-label, .section-label { color: #9c392d; }
+.progress {
+  margin: 0;
+  color: #405a4d;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 700;
+}
+.round-track {
+  height: .55rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfd4bd;
+}
+.round-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #a83c2d;
+  transition: width .2s ease;
+}
+.round-title {
+  margin: .7rem 0 1.75rem;
+  color: #164b3c;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.13;
+}
+.question-block {
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  border-radius: 1rem;
+  background: #f2ebda;
+}
+.prompt {
+  margin: .7rem 0 0;
+  font-size: clamp(1.6rem, 3.1vw, 2.8rem);
+  line-height: 1.3;
+  font-weight: 650;
+  white-space: pre-line;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  line-height: 1.35;
+}
+.choices li {
+  padding: .8rem 1rem;
+  border: 2px solid #d5c8aa;
+  border-radius: .75rem;
+  background: #fffdf7;
+}
+.facilitator-note { margin: 1.2rem 0 0; color: #405a4d; font-size: clamp(1rem, 1.7vw, 1.3rem); line-height: 1.5; }
+
+.objective-panel, .answer-area {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: 1rem;
+}
+.objective-panel { border: 2px solid #376454; background: #e8f1e9; }
+.objective-panel h3 { margin: 0; color: #164b3c; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.objective-help { margin: .5rem 0 1.25rem; line-height: 1.5; }
+.objective-form label { display: block; margin-bottom: .5rem; font-weight: 700; }
+.objective-form__row { display: flex; gap: .75rem; }
+.objective-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: .85rem 1rem;
+  border: 2px solid #376454;
+  border-radius: .65rem;
+  background: white;
+  color: #172d25;
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  line-height: 1.4;
+  resize: vertical;
+}
+.objective-form textarea::placeholder { color: #52645c; }
+.objective-display { margin: 1.25rem 0 0; font-size: clamp(1.25rem, 2.3vw, 2rem); font-weight: 700; white-space: pre-line; }
+.answer-area { border-left: 6px solid #b75037; background: #fbe5d5; }
+.answer-text { margin: .6rem 0 0; font-size: clamp(1.4rem, 2.7vw, 2.4rem); line-height: 1.35; font-weight: 700; white-space: pre-line; }
+
+.quiz-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.button {
+  min-height: 3.5rem;
+  padding: .75rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: .7rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 750;
+  line-height: 1.2;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.button:not(:disabled):hover { transform: translateY(-2px); }
+.button--primary { background: #164b3c; color: white; }
+.button--primary:not(:disabled):hover { background: #0b332a; }
+.button--secondary { border-color: #164b3c; background: transparent; color: #164b3c; }
+.button--secondary:not(:disabled):hover { background: #e8f1e9; }
+.button--reveal { margin-inline: auto; background: #a83c2d; color: white; }
+.button--reveal:not(:disabled):hover { background: #862b20; }
+.button--light { background: #164b3c; color: white; }
+.button--light:not(:disabled):hover { background: #0b332a; }
+.site-footer { padding: 0 0 1.5rem; color: #f5dfb2; text-align: center; font-size: .95rem; }
+
+@media (max-width: 650px) {
+  .page-shell { width: min(100% - 1.5rem, 1160px); }
+  .site-header { padding: 1.25rem 0; }
+  .brand-mark { flex-basis: 2.75rem; height: 2.75rem; font-size: 1.5rem; }
+  .header-star { display: none; }
+  .quiz-card { border-radius: 1rem; }
+  .round-title { margin-bottom: 1.25rem; }
+  .choices { grid-template-columns: 1fr; }
+  .objective-form__row, .quiz-controls { flex-direction: column; }
+  .quiz-controls .button, .objective-form__row .button { width: 100%; }
+  .button--reveal { margin-inline: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .round-track span { transition: none; }
+  .button:not(:disabled):hover { transform: none; }
+}
