@@ -429,11 +429,14 @@ main { flex: 1; padding-bottom: 1rem; }
 .quiz-layout[data-round='boma-quotes'] [data-results-round='boma-quotes'] { display: block; }
 .results-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .score-status { min-height: 1.5em; margin: 1rem 0 0; color: #174737; font-weight: 700; }
-.score-entry-row { grid-template-columns: minmax(0, 1fr) minmax(110px, 160px); align-items: center; }
-.score-entry-row input[type='number'], .score-entry-list input[type='number'] { text-align: right; font-variant-numeric: tabular-nums; }
-.score-entry-list label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 140px); align-items: center; gap: .75rem; padding: .85rem 1rem; border: 1px solid #dfd2b9; background: #fffdf7; font-weight: 800; overflow-wrap: anywhere; }
-.score-entry-list input { min-width: 0; min-height: 44px; padding: .5rem; border: 1px solid #827d6d; border-radius: 3px; background: #fff; color: #1b352e; font: inherit; }
-.score-entry-list input:disabled { background: #eaf1e5; }
+.team-selections { margin-top: 1.25rem; }
+.team-selections__group { display: grid; gap: .6rem; margin: 0; padding: 1rem; border: 1px solid #d9c59f; background: #fffdf7; }
+.team-selections__group legend { padding: 0 .4rem; font-weight: 800; color: #244737; }
+.team-selections__group label { display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: .5rem .7rem; border: 1px solid #dfd2b9; overflow-wrap: anywhere; cursor: pointer; }
+.team-selections__group label:has(input:checked) { background: #e8f2e8; border-color: #3c775d; }
+.team-selections__group input[type='checkbox'] { flex: none; width: 1.3rem; height: 1.3rem; accent-color: #174737; }
+.team-selections__group input[type='number'] { width: min(100%, 140px); min-height: 44px; margin-left: auto; padding: .5rem; border: 1px solid #827d6d; border-radius: 3px; font: inherit; }
+.round-result-row { margin: 0; padding: .85rem 1rem; border: 1px solid #dfd2b9; background: #fffdf7; font-weight: 800; }
 .scoreboard {
   position: sticky; top: 1rem;
   padding: 1.25rem;
@@ -590,8 +593,8 @@ main { flex: 1; padding-bottom: 1rem; }
   .choices { grid-template-columns: 1fr; }
   .quiz-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .button { padding: .7rem .4rem; }
-  .team-row, .score-entry-row, .score-entry-list label { grid-template-columns: 1fr; }
-  .score-entry-list input { width: 100%; }
+  .team-row { grid-template-columns: 1fr; }
+  .team-selections__group label:has(input[type='number']) { flex-wrap: wrap; }
   .round-intro { min-height: 320px; }
   .results-actions .button { flex: 1 1 100%; }
   .final-list li { grid-template-columns: minmax(0, 1fr) auto; }
