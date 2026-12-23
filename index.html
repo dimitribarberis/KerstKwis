@@ -62,6 +62,8 @@
                 <ul id="choices" class="choices" aria-label="Antwoordmogelijkheden" hidden></ul>
                 <p id="note" class="facilitator-note" hidden></p>
               </div>
+              <div id="team-selections" class="team-selections"></div>
+              <p id="selection-status" class="score-status" role="alert"></p>
               <section id="answer-area" class="answer-area" aria-label="Antwoord" aria-live="polite" hidden>
                 <p class="section-label">Het antwoord</p>
                 <p id="answer" class="answer-text"></p>
@@ -82,9 +84,10 @@
                 <p data-results-round="trump-of-cartoon">Wie zei het: Trump of een tekenfilmfiguur? · Sprekers geraden</p>
                 <p data-results-round="boma-quotes">Vul de Boma-quote aan · Quotes aangevuld</p>
               </div>
-              <p class="screen-lead">Vul per ploeg de punten voor deze ronde in. De stand blijft geheim tot de onthulling.</p>
-              <div id="score-entry" class="score-entry-list" aria-label="Punten per ploeg"></div>
+              <p class="screen-lead">Controleer de keuzes bij de vragen. De punten verschijnen pas bij de onthulling.</p>
+              <div id="score-entry" class="score-entry-list" aria-label="Onthulde punten per ploeg"></div>
               <div class="results-actions">
+                <button id="back-to-questions" class="button button--secondary" type="button">← Terug naar vragen</button>
                 <button id="reveal-scores" class="button button--primary" type="button">Onthul de punten ✦</button>
                 <button id="next-round" class="button button--secondary" type="button" disabled>Volgende ronde →</button>
               </div>

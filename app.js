@@ -8,24 +8,18 @@ const startQuiz = $('start-quiz');
 const quizScreen = $('quiz-screen');
 const roundIntro = $('round-intro');
 const beginRound = $('begin-round');
-// The intro content is not present in older markup. Supply the agreed IDs
-// here so every round introduction can render without changing index.html.
-const introContent = document.createElement('div');
-introContent.dataset.flowContent = '';
-const introNumber = element('p', '', 'section-label');
-introNumber.id = 'intro-number';
-const introTitle = element('h3', '');
-introTitle.id = 'intro-title';
-const introDescription = element('p', '');
-introDescription.id = 'intro-description';
-introContent.append(introNumber, introTitle, introDescription);
-roundIntro.insertBefore(introContent, beginRound);
+const introNumber = $('intro-number');
+const introTitle = $('intro-title');
+const introDescription = $('intro-description');
 const questionScreen = $('question-screen');
 const roundResults = $('round-results');
 const scoreboardList = $('scoreboard-list');
 const resultsTitle = $('results-title');
 const scoreStatus = $('score-status');
 const scoreEntry = $('score-entry');
+const backToQuestions = $('back-to-questions');
+const teamSelections = $('team-selections');
+const selectionStatus = $('selection-status');
 const revealScores = $('reveal-scores');
 const nextRound = $('next-round');
 const roundTitle = $('round-title');
@@ -72,6 +66,11 @@ let roundIndex = 0;
 let itemIndex = 0;
 let phase = 'setup'; // setup, intro, question, results, final
 let lastRevealedRound = -1;
+// Correct selections are stored per round, per question, per team. They are
+// editable until reveal; the outdoor round instead uses presenter-awarded points.
+const selections = rounds.map((round) => round.items.map(() => new Set()));
+const extraBonuses = new Set();
+const outdoorPoints = new Map();
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -88,6 +87,7 @@ function showPhase(nextPhase) {
   questionScreen.hidden = phase !== 'question';
   roundResults.hidden = phase !== 'results' && phase !== 'final';
   scoreEntry.hidden = phase !== 'results' && phase !== 'final';
+  backToQuestions.hidden = phase !== 'results';
   revealScores.hidden = phase !== 'results';
   nextRound.hidden = phase !== 'results';
   if (phase !== 'setup') {
@@ -234,6 +234,7 @@ function renderQuestion() {
   revealHint.hidden = !canRevealPrompt;
   note.textContent = outdoor ? 'De opdracht verschijnt niet op het scherm.' : (item.note ?? '');
   note.hidden = !note.textContent;
+  renderTeamSelections();
   prevButton.disabled = itemIndex === 0;
   nextButton.textContent = itemIndex === round.items.length - 1 ? 'Naar de resultaten →' : 'Volgende vraag →';
   nextButton.disabled = false;
@@ -251,7 +252,7 @@ prevButton.addEventListener('click', () => {
   renderQuestion();
 });
 nextButton.addEventListener('click', () => {
-  if (phase !== 'question') return;
+  if (phase !== 'question' || !validateOutdoorPoints()) return;
   if (itemIndex < rounds[roundIndex].items.length - 1) {
     itemIndex++;
     renderQuestion();
@@ -260,57 +261,107 @@ nextButton.addEventListener('click', () => {
   }
 });
 
+function renderTeamSelections() {
+  const outdoor = rounds[roundIndex].id === 'outdoor-objective';
+  const bonus = rounds[roundIndex].id === 'songs-en-memes' && itemIndex === 12;
+  const fieldset = document.createElement('fieldset');
+  fieldset.className = 'team-selections__group';
+  fieldset.append(element('legend', outdoor ? 'Punten volgens de presentator' : 'Welke ploegen hadden het juist?'));
+  for (const [index, team] of teams.entries()) {
+    if (outdoor) {
+      const label = element('label', `${team.name} · punten`);
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.min = '0';
+      input.step = '1';
+      input.required = true;
+      input.value = outdoorPoints.get(index) ?? '0';
+      input.addEventListener('input', () => {
+        outdoorPoints.set(index, input.value);
+        selectionStatus.textContent = '';
+      });
+      label.append(input);
+      fieldset.append(label);
+    } else {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = selections[roundIndex][itemIndex].has(index);
+      input.addEventListener('change', () => {
+        if (input.checked) selections[roundIndex][itemIndex].add(index);
+        else selections[roundIndex][itemIndex].delete(index);
+      });
+      label.append(input, document.createTextNode(team.name));
+      fieldset.append(label);
+      if (bonus) {
+        const extra = document.createElement('label');
+        const bonusInput = document.createElement('input');
+        bonusInput.type = 'checkbox';
+        bonusInput.checked = extraBonuses.has(index);
+        bonusInput.addEventListener('change', () => {
+          if (bonusInput.checked) extraBonuses.add(index);
+          else extraBonuses.delete(index);
+        });
+        extra.append(bonusInput, document.createTextNode(`${team.name} · extra adje-bonuspunt`));
+        fieldset.append(extra);
+      }
+    }
+  }
+  teamSelections.replaceChildren(fieldset);
+  selectionStatus.textContent = '';
+}
+
+function validateOutdoorPoints() {
+  if (rounds[roundIndex].id !== 'outdoor-objective') return true;
+  for (const input of teamSelections.querySelectorAll('input')) {
+    const value = input.value;
+    if (!input.validity.valid || !/^(0|[1-9]\d*)$/.test(value) || !Number.isSafeInteger(Number(value))) {
+      selectionStatus.textContent = 'Vul voor elke ploeg een geheel, niet-negatief aantal punten in.';
+      input.reportValidity();
+      return false;
+    }
+  }
+  return true;
+}
+
+function roundPoints(teamIndex) {
+  if (rounds[roundIndex].id === 'outdoor-objective') return Number(outdoorPoints.get(teamIndex) ?? 0);
+  return selections[roundIndex].reduce((sum, selected) => sum + Number(selected.has(teamIndex)), 0)
+    + Number(rounds[roundIndex].id === 'songs-en-memes' && extraBonuses.has(teamIndex));
+}
+
 function renderResults() {
   showPhase('results');
   resultsTitle.textContent = `Punten voor ronde ${roundIndex + 1}`;
   scoreStatus.textContent = '';
   scoreEntry.replaceChildren();
-  for (const [index, team] of teams.entries()) {
-    const label = element('label', `${team.name} · punten`);
-    label.className = 'score-entry-row';
-    const input = document.createElement('input');
-    input.type = 'number';
-    input.min = '0';
-    input.step = '1';
-    input.required = true;
-    input.value = '0';
-    input.dataset.teamIndex = String(index);
-    input.addEventListener('input', () => {
-      input.setCustomValidity('');
-      scoreStatus.textContent = '';
-    });
-    label.append(input);
-    scoreEntry.append(label);
-  }
+  backToQuestions.disabled = false;
   revealScores.disabled = false;
   nextRound.disabled = true;
   nextRound.textContent = roundIndex === rounds.length - 1 ? 'Bekijk de eindstand →' : 'Volgende ronde →';
 }
 
+backToQuestions.addEventListener('click', () => {
+  if (phase !== 'results' || lastRevealedRound >= roundIndex) return;
+  itemIndex = rounds[roundIndex].items.length - 1;
+  renderQuestion();
+});
+
 revealScores.addEventListener('click', () => {
   if (phase !== 'results' || lastRevealedRound >= roundIndex) return;
-  const inputs = [...scoreEntry.querySelectorAll('input')];
-  const invalid = inputs.find((input) => {
-    const points = Number(input.value);
-    const team = teams[Number(input.dataset.teamIndex)];
-    return !input.validity.valid || !/^(0|[1-9]\d*)$/.test(input.value)
-      || !Number.isSafeInteger(points) || !team
-      || !Number.isSafeInteger(team.points.reduce((sum, value) => sum + value, points));
-  });
-  if (inputs.length !== teams.length || invalid) {
-    scoreStatus.textContent = 'Vul voor elk team een geheel, niet-negatief aantal punten in.';
-    if (invalid) {
-      if (invalid.validity.valid) invalid.setCustomValidity('Gebruik een geheel, niet-negatief aantal punten.');
-      invalid.reportValidity();
-    }
+  const points = teams.map((team, index) => roundPoints(index));
+  if (points.some((value, index) => !Number.isSafeInteger(value)
+    || !Number.isSafeInteger(teams[index].points.reduce((sum, previous) => sum + previous, value)))) {
+    scoreStatus.textContent = 'De puntentelling is te hoog. Controleer de invoer bij de vragen.';
     return;
   }
-  for (const input of inputs) {
-    teams[Number(input.dataset.teamIndex)].points[roundIndex] = Number(input.value);
-    input.disabled = true;
+  for (const [index, team] of teams.entries()) {
+    team.points[roundIndex] = points[index];
+    scoreEntry.append(element('p', `${team.name} — ${points[index]} punten`, 'round-result-row'));
   }
   lastRevealedRound = roundIndex;
   revealScores.disabled = true;
+  backToQuestions.disabled = true;
   renderScoreboard(true);
   scoreStatus.textContent = 'Punten onthuld! De tussenstand is bijgewerkt.';
   nextRound.disabled = false;
