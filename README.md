@@ -1,6 +1,6 @@
 # Kerstkwis
 
-Een statische kerstkwis met vragen uit `quiz-data.js`. Ze verschijnen één voor één in vijf rondes: **Kerst wereldwijd**, **Stop de banden**, **Buitenopdracht**, **Wie zei het: Trump of een tekenfilmfiguur?** en **Vul de Boma-quote aan**.
+Een statische kerstkwis met vragen uit `quiz-data.js`. Ze verschijnen één voor één in vijf rondes: **Kerst wereldwijd**, **Stop de banden**, **Raad de opdracht**, **Wie zei het: Trump of een tekenfilmfiguur?** en **Vul de Boma-quote aan**.
 
 ## Lokaal bekijken
 
@@ -18,4 +18,4 @@ Navigeer met **Volgende vraag** en **Vorige vraag**. Klik bij vragen met een ant
 
 Bij **Stop de banden** dienen de titels en citaten als geheugensteuntjes voor de presentator; de app speelt zelf geen fragmenten af. Zorg zelf voor het audio- of videomateriaal en speel het apart af. De notities vermelden aanwijzingen, waaronder een bonuspunt voor een spontaan adje en de keuze van het beste accent.
 
-Leg bij **Buitenopdracht** de opdracht en puntentelling persoonlijk aan de teams uit. De app toont alleen een neutrale melding: de opdracht wordt niet op het scherm ingevuld of onthuld. Deze ronde beslaat één stap; ga daarna met **Volgende vraag** door naar de citatenronde.
+Leg bij **Raad de opdracht** de opdracht en puntentelling persoonlijk aan de teams uit. De app toont alleen een neutrale melding: de opdracht wordt niet op het scherm ingevuld of onthuld. Deze ronde beslaat één stap; ga daarna met **Volgende vraag** door naar de citatenronde.
