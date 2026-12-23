@@ -6,10 +6,6 @@ const roundTrackFill = document.querySelector('#round-track-fill');
 const prompt = document.querySelector('#prompt');
 const choices = document.querySelector('#choices');
 const note = document.querySelector('#note');
-const objectivePanel = document.querySelector('#objective-panel');
-const objectiveForm = document.querySelector('#objective-form');
-const objectiveInput = document.querySelector('#objective-input');
-const objectiveDisplay = document.querySelector('#objective-display');
 const answerArea = document.querySelector('#answer-area');
 const answer = document.querySelector('#answer');
 const prevButton = document.querySelector('#prev-button');
@@ -20,7 +16,6 @@ const positions = rounds.flatMap((round, roundIndex) =>
   round.items.map((_, itemIndex) => ({ roundIndex, itemIndex })),
 );
 let position = 0;
-let objective = '';
 
 function render() {
   const { roundIndex, itemIndex } = positions[position];
@@ -30,27 +25,27 @@ function render() {
   roundTitle.textContent = round.title;
   progress.textContent = `Ronde ${roundIndex + 1} van ${rounds.length} · Vraag ${itemIndex + 1} van ${round.items.length}`;
   roundTrackFill.style.width = `${((roundIndex + 1) / rounds.length) * 100}%`;
-  prompt.textContent = item.prompt;
+  // The outdoor objective is explained verbally; never project its data prompt.
+  prompt.textContent = round.id === 'outdoor-objective'
+    ? 'De presentator legt deze ronde mondeling uit.'
+    : item.prompt;
 
   choices.replaceChildren();
-  for (const choice of item.choices ?? []) {
-    const option = document.createElement('li');
-    option.textContent = choice;
-    choices.append(option);
+  if (round.id !== 'outdoor-objective') {
+    for (const choice of item.choices ?? []) {
+      const option = document.createElement('li');
+      option.textContent = choice;
+      choices.append(option);
+    }
   }
-  choices.hidden = !item.choices?.length;
+  choices.hidden = !choices.childElementCount;
 
-  note.textContent = item.note ?? '';
-  note.hidden = !item.note;
+  note.textContent = round.id === 'outdoor-objective' ? '' : item.note ?? '';
+  note.hidden = !note.textContent;
 
-  objectivePanel.hidden = round.id !== 'outdoor-objective';
-  // Leave the input untouched so an unfinished edit survives navigation.
-  objectiveDisplay.textContent = objective;
-  objectiveDisplay.hidden = !objective;
-
-  answer.textContent = item.answer;
+  answer.textContent = round.id === 'outdoor-objective' ? '' : item.answer;
   answerArea.hidden = true;
-  revealButton.hidden = !item.answer;
+  revealButton.hidden = !answer.textContent;
   revealButton.setAttribute('aria-expanded', 'false');
   revealButton.textContent = 'Toon antwoord';
   prevButton.disabled = position === 0;
@@ -76,14 +71,6 @@ revealButton.addEventListener('click', () => {
   answerArea.hidden = !revealed;
   revealButton.setAttribute('aria-expanded', String(revealed));
   revealButton.textContent = revealed ? 'Verberg antwoord' : 'Toon antwoord';
-});
-
-objectiveForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  objective = objectiveInput.value.trim();
-  objectiveInput.value = objective;
-  objectiveDisplay.textContent = objective;
-  objectiveDisplay.hidden = !objective;
 });
 
 if (positions.length) {
