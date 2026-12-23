@@ -63,10 +63,10 @@ export const rounds = [
   },
   {
     id: 'outdoor-objective',
-    title: 'Buitenopdracht',
+    title: 'Raad de opdracht',
     items: [
       {
-        prompt: 'De presentator legt de buitenopdracht en de puntentelling mondeling uit.',
+        prompt: 'De presentator legt de ronde Raad de opdracht en de puntentelling mondeling uit.',
         answer: '',
         note: 'De opdracht verschijnt niet op het scherm.',
       },
