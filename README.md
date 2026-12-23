@@ -20,7 +20,7 @@ Om een zelfvoorzienende versie te maken die je rechtstreeks vanaf je computer ka
 node build-standalone.mjs
 ```
 
-Dit genereert `standalone.html` in deze map, met de actuele inhoud van `index.html`, `styles.css`, `quiz-data.js` en `app.js` ingebed. Open `standalone.html` rechtstreeks in een browser (bijvoorbeeld door erop te dubbelklikken); er is geen server of netwerkverbinding nodig. Genereer het bestand opnieuw nadat je een van die bronbestanden hebt aangepast.
+Dit genereert `standalone.html` in deze map, met de actuele inhoud van `index.html`, `styles.css`, `quiz-data.js` en `app.js` ingebed. De quiz werkt rechtstreeks vanaf schijf zonder server; YouTube-fragmenten openen dan in een nieuw tabblad en vereisen internet. Open `standalone.html` via de lokale webserver om de YouTube-speler in de vraag zelf te zien. Genereer het bestand opnieuw nadat je een van de bronbestanden hebt aangepast.
 
 ## Ploegen en punten
 
@@ -31,7 +31,7 @@ Dit genereert `standalone.html` in deze map, met de actuele inhoud van `index.ht
 
 ## Presenteren
 
-Navigeer met **Volgende vraag →** en **← Vorige vraag**. Bij meerkeuzevragen klik je een antwoord aan (of gebruik je Tab en Enter/spatie); de gekozen optie krijgt feedback en het juiste antwoord verschijnt, ook bij een fout antwoord. Bij een vraag zonder keuzes maar mét antwoord activeer je de vraagknop om de oplossing te tonen. Teruggaan naar een vraag zet haar antwoordonthulling terug, maar niet de ploegkeuzes. Bij **Stop de banden** speel je de fragmenten zelf apart af; de app levert geen audio. Bij **Raad de opdracht** legt de presentator de opdracht en puntentelling persoonlijk aan de ploegen uit. De opdracht zelf verschijnt nooit op het scherm; deze ronde bestaat uit één stap voor de resultaten.
+Navigeer met **Volgende vraag →** en **← Vorige vraag**. Bij meerkeuzevragen klik je een antwoord aan (of gebruik je Tab en Enter/spatie); de gekozen optie krijgt feedback en het juiste antwoord verschijnt, ook bij een fout antwoord. Bij een vraag zonder keuzes maar mét antwoord activeer je de vraagknop om de oplossing te tonen. Teruggaan naar een vraag zet haar antwoordonthulling terug, maar niet de ploegkeuzes. Bij **Stop de banden** speel je vragen met een YouTube-fragment af in de speler of via **Open op YouTube**. Speel fragmenten zonder link apart af. Bij **Raad de opdracht** legt de presentator de opdracht en puntentelling persoonlijk aan de ploegen uit. De opdracht zelf verschijnt nooit op het scherm; deze ronde bestaat uit één stap voor de resultaten.
 
 ## Lokaal controleren
 

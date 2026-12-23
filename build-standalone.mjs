@@ -18,7 +18,7 @@ const inlineQuizData = replaceOnce(
 );
 const inlineApp = replaceOnce(
   app,
-  /^import \{ rounds \} from '\.\/quiz-data\.js';\n/m,
+  /^import \{ rounds \} from '\.\/quiz-data\.js';\r?\n/m,
   '',
   'quiz data import',
 );

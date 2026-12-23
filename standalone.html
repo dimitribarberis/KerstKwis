@@ -228,6 +228,21 @@ main { flex: 1; padding-bottom: 1rem; }
 }
 .interaction-hint { margin: .85rem 0 0; color: #5a675c; font-size: .95rem; }
 
+.question-video {
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+.question-video iframe {
+  display: block;
+  width: min(100%, 640px);
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.question-video a { color: var(--round-ink); font-weight: 700; }
+
 .choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -673,17 +688,17 @@ const rounds = [
     id: 'songs-en-memes',
     title: 'Stop de banden',
     items: [
-      { prompt: 'Liam hast du kakka in der hosen', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Hallo wat kost hier watermeloen', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Bij de Lidl gekocht', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Which one of yas took a shit in the toilet, disgusting', answer: '', note: 'Meme: speel het fragment apart af; het beste accent wint.' },
-      { prompt: 'Ik rij een volkswage een golf, gewone versnelling ...', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Wasmachine mevrouw', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Kibbeling van de kip', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Jonge frau nicht so shnell', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Wat eten we vanavond', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Eerste indruk is romig, soort van', answer: '', note: 'Meme: speel het fragment apart af.' },
-      { prompt: 'Robert de alcoholieker', answer: '', note: 'Meme: speel het fragment apart af.' },
+      { prompt: 'Liam hast du kakka in der hosen', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/sgzdsSbHpc0' },
+      { prompt: 'Hallo wat kost hier watermeloen', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/vTZCk9ohC8w' },
+      { prompt: 'Bij de Lidl gekocht', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/-ls_f5EGxNI' },
+      { prompt: 'Which one of yas took a shit in the toilet, disgusting', answer: '', youtubeUrl: 'https://www.youtube.com/watch?v=eNSwaMV_O_c', note: 'Het beste accent wint.' },
+      { prompt: 'Ik rij een volkswage een golf, gewone versnelling ...', answer: '', youtubeUrl: 'https://www.youtube.com/watch?v=EP2rD6lr2Xk' },
+      { prompt: 'Wasmachine mevrouw', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/fpVhkQYa8FA' },
+      { prompt: 'Kibbeling van de kip', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/unwYnFP3SfU' },
+      { prompt: 'Jonge frau nicht so shnell', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/edif1Ci8uac' },
+      { prompt: 'Wat eten we vanavond', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/8w8sxtakz7E' },
+      { prompt: 'Eerste indruk is romig, soort van', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/GXxvlKif_kw' },
+      { prompt: 'Robert de alcoholieker', answer: '', youtubeUrl: 'https://www.youtube.com/watch?v=XObBJtripoQ&t=240s' },
       { prompt: 'OHL we zitten goe int spel', answer: '', note: 'Liedje: speel het fragment apart af (voor Gert).' },
       { prompt: 'Adje voor de sfeer', answer: '', note: 'Liedje: speel het fragment apart af; geef een bonuspunt als een ploeggenoot spontaan een adje trekt.' },
       { prompt: 'Onze bok is dood', answer: '', note: 'Liedje: speel het fragment apart af.' },
@@ -773,6 +788,7 @@ const choices = $('choices');
 const choiceHint = $('choice-hint');
 const promptReveal = $('prompt-reveal');
 const revealHint = $('reveal-hint');
+const questionVideo = $('question-video');
 const note = $('note');
 const answerArea = $('answer-area');
 const answer = $('answer');
@@ -787,8 +803,8 @@ const presentations = {
     cue: 'Kersttradities · Kies een antwoord',
   },
   'songs-en-memes': {
-    intro: 'Zet de fragmenten klaar. Speel ze zelf af en laat de teams meezingen of het vervolg raden.',
-    cue: 'Stop de banden · Speel het fragment apart af',
+    intro: 'Speel de fragmenten af en laat de teams meezingen of het vervolg raden.',
+    cue: 'Stop de banden · Speel het fragment af',
   },
   'outdoor-objective': {
     intro: 'Tijd voor een andere uitdaging! De presentator legt de opdracht en de puntentelling mondeling uit.',
@@ -970,12 +986,39 @@ function renderQuestion() {
   choices.hidden = !hasChoices;
   choiceHint.hidden = !hasChoices;
   revealHint.hidden = !canRevealPrompt;
+  renderQuestionVideo(outdoor ? null : item);
   note.textContent = outdoor ? 'De opdracht verschijnt niet op het scherm.' : (item.note ?? '');
   note.hidden = !note.textContent;
   renderTeamSelections();
   prevButton.disabled = itemIndex === 0;
   nextButton.textContent = itemIndex === round.items.length - 1 ? 'Naar de resultaten →' : 'Volgende vraag →';
   nextButton.disabled = false;
+}
+
+function renderQuestionVideo(item) {
+  questionVideo.replaceChildren();
+  questionVideo.hidden = !item?.youtubeUrl;
+  if (!item?.youtubeUrl) return;
+
+  const video = new URL(item.youtubeUrl);
+  const link = element('a', 'Open op YouTube');
+  link.href = video.href;
+  link.target = '_blank';
+  link.rel = 'noopener';
+
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    const videoId = video.searchParams.get('v') ?? video.pathname.split('/').at(-1);
+    const embed = new URL(`https://www.youtube.com/embed/${videoId}`);
+    const start = Number.parseInt(video.searchParams.get('t'), 10);
+    if (start > 0) embed.searchParams.set('start', start);
+    const player = document.createElement('iframe');
+    player.src = embed.href;
+    player.title = `YouTube: ${item.prompt}`;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allowFullscreen = true;
+    questionVideo.append(player);
+  }
+  questionVideo.append(link);
 }
 
 promptReveal.addEventListener('click', () => {
@@ -1196,6 +1239,7 @@ nextRound.addEventListener('click', () => {
                 <p id="choice-hint" class="interaction-hint" hidden>Kies een antwoord om de oplossing te zien.</p>
                 <p id="reveal-hint" class="interaction-hint" hidden>Activeer de vraag om het antwoord te zien.</p>
                 <ul id="choices" class="choices" aria-label="Antwoordmogelijkheden" hidden></ul>
+                <div id="question-video" class="question-video" hidden></div>
                 <p id="note" class="facilitator-note" hidden></p>
               </div>
               <div id="team-selections" class="team-selections"></div>

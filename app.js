@@ -35,6 +35,7 @@ const choices = $('choices');
 const choiceHint = $('choice-hint');
 const promptReveal = $('prompt-reveal');
 const revealHint = $('reveal-hint');
+const questionVideo = $('question-video');
 const note = $('note');
 const answerArea = $('answer-area');
 const answer = $('answer');
@@ -49,8 +50,8 @@ const presentations = {
     cue: 'Kersttradities · Kies een antwoord',
   },
   'songs-en-memes': {
-    intro: 'Zet de fragmenten klaar. Speel ze zelf af en laat de teams meezingen of het vervolg raden.',
-    cue: 'Stop de banden · Speel het fragment apart af',
+    intro: 'Speel de fragmenten af en laat de teams meezingen of het vervolg raden.',
+    cue: 'Stop de banden · Speel het fragment af',
   },
   'outdoor-objective': {
     intro: 'Tijd voor een andere uitdaging! De presentator legt de opdracht en de puntentelling mondeling uit.',
@@ -232,12 +233,39 @@ function renderQuestion() {
   choices.hidden = !hasChoices;
   choiceHint.hidden = !hasChoices;
   revealHint.hidden = !canRevealPrompt;
+  renderQuestionVideo(outdoor ? null : item);
   note.textContent = outdoor ? 'De opdracht verschijnt niet op het scherm.' : (item.note ?? '');
   note.hidden = !note.textContent;
   renderTeamSelections();
   prevButton.disabled = itemIndex === 0;
   nextButton.textContent = itemIndex === round.items.length - 1 ? 'Naar de resultaten →' : 'Volgende vraag →';
   nextButton.disabled = false;
+}
+
+function renderQuestionVideo(item) {
+  questionVideo.replaceChildren();
+  questionVideo.hidden = !item?.youtubeUrl;
+  if (!item?.youtubeUrl) return;
+
+  const video = new URL(item.youtubeUrl);
+  const link = element('a', 'Open op YouTube');
+  link.href = video.href;
+  link.target = '_blank';
+  link.rel = 'noopener';
+
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    const videoId = video.searchParams.get('v') ?? video.pathname.split('/').at(-1);
+    const embed = new URL(`https://www.youtube.com/embed/${videoId}`);
+    const start = Number.parseInt(video.searchParams.get('t'), 10);
+    if (start > 0) embed.searchParams.set('start', start);
+    const player = document.createElement('iframe');
+    player.src = embed.href;
+    player.title = `YouTube: ${item.prompt}`;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allowFullscreen = true;
+    questionVideo.append(player);
+  }
+  questionVideo.append(link);
 }
 
 promptReveal.addEventListener('click', () => {
