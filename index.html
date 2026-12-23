@@ -3,20 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#103c32" />
+    <meta name="theme-color" content="#092e28" />
     <title>Kerstkwis</title>
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <div class="page-shell">
+      <div class="light-string" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <header class="site-header">
-        <div class="brand-mark" aria-hidden="true">✦</div>
-        <div>
-          <p class="eyebrow">Samen rond de tafel</p>
-          <h1>Kerstkwis</h1>
+        <div class="brand-mark" aria-hidden="true">✳</div>
+        <div class="brand-copy">
+          <p class="eyebrow">Een avond vol verhalen &amp; verrassingen</p>
+          <h1>Kerstkwis<span class="title-dot">.</span></h1>
         </div>
-        <span class="header-star" aria-hidden="true">✳</span>
+        <div class="winter-scene" aria-hidden="true">
+          <span class="tree-star">✦</span><span class="tree tree--top"></span><span class="tree tree--middle"></span><span class="tree tree--bottom"></span><span class="tree-trunk"></span><span class="gift gift--one"></span><span class="gift gift--two"></span>
+        </div>
       </header>
 
       <main id="main-content">
@@ -31,25 +34,26 @@
 
           <div class="question-block">
             <p class="section-label">De vraag</p>
-            <h3 id="prompt" class="prompt">De eerste vraag verschijnt zo.</h3>
+            <h3 class="prompt"><span id="prompt">De eerste vraag verschijnt zo.</span><button id="prompt-reveal" class="inline-reveal" type="button" aria-controls="answer-area" aria-describedby="reveal-hint" aria-expanded="false" hidden></button></h3>
+            <p id="choice-hint" class="interaction-hint" hidden>Kies een antwoord om de oplossing te zien.</p>
+            <p id="reveal-hint" class="interaction-hint" hidden>Activeer de vraag om het antwoord te zien.</p>
             <ul id="choices" class="choices" aria-label="Antwoordmogelijkheden" hidden></ul>
             <p id="note" class="facilitator-note" hidden></p>
           </div>
 
-          <section id="answer-area" class="answer-area" aria-label="Antwoord" hidden>
+          <section id="answer-area" class="answer-area" aria-label="Antwoord" aria-live="polite" hidden>
             <p class="section-label">Het antwoord</p>
             <p id="answer" class="answer-text"></p>
           </section>
 
           <nav class="quiz-controls" aria-label="Quiznavigatie">
             <button id="prev-button" class="button button--secondary" type="button" disabled>← Vorige vraag</button>
-            <button id="reveal-button" class="button button--reveal" type="button" aria-controls="answer-area" aria-expanded="false">Toon antwoord</button>
             <button id="next-button" class="button button--primary" type="button" disabled>Volgende vraag →</button>
           </nav>
         </section>
       </main>
 
-      <footer class="site-footer">Een warme avond vol vragen &amp; verrassingen</footer>
+      <footer class="site-footer"><span aria-hidden="true">✦</span> Maak er een mooie avond van <span aria-hidden="true">✦</span></footer>
     </div>
   </body>
 </html>
