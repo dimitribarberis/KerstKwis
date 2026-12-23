@@ -53,7 +53,7 @@ export const rounds = [
       { prompt: 'Hallo wat kost hier watermeloen', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/vTZCk9ohC8w' },
       { prompt: 'Bij de Lidl gekocht', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/-ls_f5EGxNI' },
       { prompt: 'Which one of yas took a shit in the toilet, disgusting', answer: '', youtubeUrl: 'https://www.youtube.com/watch?v=eNSwaMV_O_c', note: 'Het beste accent wint.' },
-      { prompt: 'Ik rij een volkswage een golf, gewone versnelling ...', answer: '', youtubeUrl: 'https://www.youtube.com/watch?v=EP2rD6lr2Xk' },
+      { prompt: 'Ik rij een volkswage een golf, gewone versnelling ...', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/spA2nNTm1L0' },
       { prompt: 'Wasmachine mevrouw', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/fpVhkQYa8FA' },
       { prompt: 'Kibbeling van de kip', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/unwYnFP3SfU' },
       { prompt: 'Jonge frau nicht so shnell', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/edif1Ci8uac' },
