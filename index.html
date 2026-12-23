@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#103c32" />
+    <title>Kerstkwis</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <p class="eyebrow">Samen rond de tafel</p>
+          <h1>Kerstkwis</h1>
+        </div>
+        <span class="header-star" aria-hidden="true">✳</span>
+      </header>
+
+      <main id="main-content">
+        <section class="quiz-card" aria-labelledby="round-title">
+          <div class="quiz-card__top">
+            <p class="round-label">De ronde</p>
+            <p id="progress" class="progress" role="status" aria-live="polite">De quiz wordt geladen…</p>
+          </div>
+          <div class="round-track" aria-hidden="true"><span id="round-track-fill"></span></div>
+
+          <h2 id="round-title" class="round-title">Even geduld…</h2>
+
+          <div class="question-block">
+            <p class="section-label">De vraag</p>
+            <h3 id="prompt" class="prompt">De eerste vraag verschijnt zo.</h3>
+            <ul id="choices" class="choices" aria-label="Antwoordmogelijkheden" hidden></ul>
+            <p id="note" class="facilitator-note" hidden></p>
+          </div>
+
+          <section id="objective-panel" class="objective-panel" aria-labelledby="objective-heading" hidden>
+            <h3 id="objective-heading">Buitenopdracht</h3>
+            <p class="objective-help">Vul als presentator de opdracht in en toon ze aan de teams.</p>
+            <form id="objective-form" class="objective-form">
+              <label for="objective-input">Opdracht voor de teams</label>
+              <div class="objective-form__row">
+                <textarea id="objective-input" name="objective" rows="2" placeholder="Typ hier de opdracht"></textarea>
+                <button id="objective-save-button" class="button button--light" type="submit">Toon opdracht</button>
+              </div>
+            </form>
+            <p id="objective-display" class="objective-display" aria-live="polite" hidden></p>
+          </section>
+
+          <section id="answer-area" class="answer-area" aria-label="Antwoord" hidden>
+            <p class="section-label">Het antwoord</p>
+            <p id="answer" class="answer-text"></p>
+          </section>
+
+          <nav class="quiz-controls" aria-label="Quiznavigatie">
+            <button id="prev-button" class="button button--secondary" type="button" disabled>← Vorige vraag</button>
+            <button id="reveal-button" class="button button--reveal" type="button" aria-controls="answer-area" aria-expanded="false">Toon antwoord</button>
+            <button id="next-button" class="button button--primary" type="button" disabled>Volgende vraag →</button>
+          </nav>
+        </section>
+      </main>
+
+      <footer class="site-footer">Een warme avond vol vragen &amp; verrassingen</footer>
+    </div>
+  </body>
+</html>
