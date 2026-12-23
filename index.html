@@ -23,34 +23,87 @@
       </header>
 
       <main id="main-content">
-        <section class="quiz-card" aria-labelledby="round-title">
-          <div class="quiz-card__top">
-            <p class="round-label">De ronde</p>
-            <p id="progress" class="progress" role="status" aria-live="polite">De quiz wordt geladen…</p>
+        <section id="setup-screen" class="quiz-card setup-screen" aria-labelledby="setup-title">
+          <p class="round-label">Voor we beginnen</p>
+          <h2 id="setup-title" class="round-title">Wie speelt er mee?</h2>
+          <p class="screen-lead">Voeg de ploegen en hun deelnemers toe. De punten worden na elke ronde onthuld.</p>
+          <div id="team-list" class="team-list" aria-live="polite"></div>
+          <button id="add-team" class="button button--secondary" type="button">+ Ploeg toevoegen</button>
+          <div class="setup-actions">
+            <button id="start-quiz" class="button button--primary" type="button">Start de kwis →</button>
           </div>
-          <div class="round-track" aria-hidden="true"><span id="round-track-fill"></span></div>
-
-          <h2 id="round-title" class="round-title">Even geduld…</h2>
-
-          <div class="question-block">
-            <p class="section-label">De vraag</p>
-            <h3 class="prompt"><span id="prompt">De eerste vraag verschijnt zo.</span><button id="prompt-reveal" class="inline-reveal" type="button" aria-controls="answer-area" aria-describedby="reveal-hint" aria-expanded="false" hidden></button></h3>
-            <p id="choice-hint" class="interaction-hint" hidden>Kies een antwoord om de oplossing te zien.</p>
-            <p id="reveal-hint" class="interaction-hint" hidden>Activeer de vraag om het antwoord te zien.</p>
-            <ul id="choices" class="choices" aria-label="Antwoordmogelijkheden" hidden></ul>
-            <p id="note" class="facilitator-note" hidden></p>
-          </div>
-
-          <section id="answer-area" class="answer-area" aria-label="Antwoord" aria-live="polite" hidden>
-            <p class="section-label">Het antwoord</p>
-            <p id="answer" class="answer-text"></p>
-          </section>
-
-          <nav class="quiz-controls" aria-label="Quiznavigatie">
-            <button id="prev-button" class="button button--secondary" type="button" disabled>← Vorige vraag</button>
-            <button id="next-button" class="button button--primary" type="button" disabled>Volgende vraag →</button>
-          </nav>
         </section>
+
+        <div id="quiz-screen" class="quiz-layout" data-round="kerst-wereldwijd" hidden>
+          <div class="quiz-stage">
+            <section id="round-intro" class="quiz-card round-intro" aria-label="Introductie van de ronde">
+              <p class="round-label">Nieuwe ronde</p>
+              <div class="round-emblem" aria-hidden="true"></div>
+              <div class="intro-copy">
+                <p id="intro-number" class="intro-number"></p>
+                <h2 id="intro-title" class="round-title"></h2>
+                <p id="intro-description" class="intro-description"></p>
+              </div>
+              <button id="begin-round" class="button button--primary" type="button">Begin de ronde →</button>
+            </section>
+
+            <section id="question-screen" class="quiz-card question-screen" aria-labelledby="round-title" hidden>
+              <div class="quiz-card__top">
+                <p class="round-label">De ronde</p>
+                <p id="progress" class="progress" role="status" aria-live="polite">De quiz wordt geladen…</p>
+              </div>
+              <div class="round-track" aria-hidden="true"><span id="round-track-fill"></span></div>
+              <h2 id="round-title" class="round-title">Even geduld…</h2>
+              <div class="question-block">
+                <p class="section-label">De vraag</p>
+                <h3 class="prompt"><span id="prompt">De eerste vraag verschijnt zo.</span><button id="prompt-reveal" class="inline-reveal" type="button" aria-controls="answer-area" aria-describedby="reveal-hint" aria-expanded="false" hidden></button></h3>
+                <p id="choice-hint" class="interaction-hint" hidden>Kies een antwoord om de oplossing te zien.</p>
+                <p id="reveal-hint" class="interaction-hint" hidden>Activeer de vraag om het antwoord te zien.</p>
+                <ul id="choices" class="choices" aria-label="Antwoordmogelijkheden" hidden></ul>
+                <p id="note" class="facilitator-note" hidden></p>
+              </div>
+              <section id="answer-area" class="answer-area" aria-label="Antwoord" aria-live="polite" hidden>
+                <p class="section-label">Het antwoord</p>
+                <p id="answer" class="answer-text"></p>
+              </section>
+              <nav class="quiz-controls" aria-label="Vragen in deze ronde">
+                <button id="prev-button" class="button button--secondary" type="button" disabled>← Vorige vraag</button>
+                <button id="next-button" class="button button--primary" type="button" disabled>Volgende vraag →</button>
+              </nav>
+            </section>
+
+            <section id="round-results" class="quiz-card round-results" aria-labelledby="results-title" hidden>
+              <p class="round-label">Einde van de ronde</p>
+              <h2 id="results-title" class="round-title">De stand</h2>
+              <div class="results-round-name" aria-label="Afgesloten ronde">
+                <p data-results-round="kerst-wereldwijd">Kerst wereldwijd · Wereldreis afgerond</p>
+                <p data-results-round="songs-en-memes">Stop de banden · Fragmenten gespeeld</p>
+                <p data-results-round="outdoor-objective">Raad de opdracht · Uitdaging afgerond</p>
+                <p data-results-round="trump-of-cartoon">Wie zei het: Trump of een tekenfilmfiguur? · Sprekers geraden</p>
+                <p data-results-round="boma-quotes">Vul de Boma-quote aan · Quotes aangevuld</p>
+              </div>
+              <p class="screen-lead">Vul per ploeg de punten voor deze ronde in. De stand blijft geheim tot de onthulling.</p>
+              <div id="score-entry" class="score-entry-list" aria-label="Punten per ploeg"></div>
+              <div class="results-actions">
+                <button id="reveal-scores" class="button button--primary" type="button">Onthul de punten ✦</button>
+                <button id="next-round" class="button button--secondary" type="button" disabled>Volgende ronde →</button>
+              </div>
+              <p id="score-status" class="score-status" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+
+          <aside id="scoreboard" class="scoreboard" aria-labelledby="scoreboard-title">
+            <div class="scoreboard__heading">
+              <span class="scoreboard__star" aria-hidden="true">✦</span>
+              <div>
+                <p class="section-label">De tussenstand</p>
+                <h2 id="scoreboard-title">Ploegen</h2>
+              </div>
+            </div>
+            <p class="scoreboard__hint">Punten van de laatst onthulde ronde en het totaal.</p>
+            <div id="scoreboard-list" class="scoreboard__list" aria-live="polite"></div>
+          </aside>
+        </div>
       </main>
 
       <footer class="site-footer"><span aria-hidden="true">✦</span> Maak er een mooie avond van <span aria-hidden="true">✦</span></footer>

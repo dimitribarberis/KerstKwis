@@ -1,21 +1,32 @@
 # Kerstkwis
 
-Een statische kerstkwis met vragen uit `quiz-data.js`. Ze verschijnen één voor één in vijf rondes: **Kerst wereldwijd**, **Stop de banden**, **Raad de opdracht**, **Wie zei het: Trump of een tekenfilmfiguur?** en **Vul de Boma-quote aan**.
+Een statische kerstkwis met vragen uit `quiz-data.js`. De vijf rondes zijn, in volgorde: **Kerst wereldwijd**, **Stop de banden**, **Raad de opdracht**, **Wie zei het: Trump of een tekenfilmfiguur?** en **Vul de Boma-quote aan**. Elke ronde heeft een eigen introductie, vragenfase en resultatenfase.
 
 ## Lokaal bekijken
 
-Start vanuit deze map een lokale server (de pagina gebruikt JavaScript-modules):
+Start vanuit deze map een lokale server: de pagina gebruikt JavaScript-modules en werkt niet betrouwbaar via `file://`.
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open vervolgens `http://localhost:8000/` in een browser. Stop de server met Ctrl+C.
+Open `http://localhost:8000/` in een browser. Stop de server met Ctrl+C. Er is geen installatie of build nodig.
+
+## Ploegen en punten
+
+1. Begin bij **Wie speelt er mee?**. Vul een unieke teamnaam en minstens één deelnemer in (deelnemers gescheiden door komma’s of nieuwe regels) en kies **+ Ploeg toevoegen**. Herhaal dit voor alle ploegen en kies **Start de kwis →**.
+2. Lees per ronde het nummer, de titel en de uitleg; kies **Begin de ronde →**. Tijdens de vragen staat de laatst onthulde stand naast het speelveld op brede schermen en eronder op smalle schermen.
+3. Na de laatste vraag kies je **Naar de resultaten →**. Vul voor *elke* ploeg handmatig de behaalde punten van die ronde in: niet-negatieve hele getallen. Tel eventuele bonuspunten zelf mee. Invoer verandert de zichtbare stand nog niet.
+4. Kies **Onthul de punten ✦** om de punten van deze ronde en de totalen tegelijk te tonen. De decoratieve onthulling vertraagt de leesbare cijfers niet en is uitgeschakeld als de browser minder beweging vraagt. Pas na onthulling wordt **Volgende ronde →** beschikbaar; na ronde vijf kies je **Bekijk de eindstand →**.
+
+Scores worden alleen in de huidige pagina bewaard: opnieuw laden begint opnieuw bij de ploegindeling.
 
 ## Presenteren
 
-Navigeer met **Volgende vraag** en **Vorige vraag**. Bij vragen met keuzes klik je een antwoord aan (of gebruik je Tab en Enter/spatie). De gekozen optie krijgt feedback en het juiste antwoord wordt zichtbaar, ook bij een fout antwoord. Bij een vraag zonder keuzes maar mét antwoord klik je op de vraag zelf (of activeer je die met Tab en Enter/spatie) om het antwoord één keer te tonen; er is geen aparte onthulknop. Als je naar een andere vraag gaat, worden keuze en antwoord weer verborgen. Vragen zonder antwoord zijn niet aanklikbaar.
+Navigeer met **Volgende vraag →** en **← Vorige vraag**. Bij meerkeuzevragen klik je een antwoord aan (of gebruik je Tab en Enter/spatie); de gekozen optie krijgt feedback en het juiste antwoord verschijnt, ook bij een fout antwoord. Bij een vraag zonder keuzes maar mét antwoord activeer je de vraagknop om de oplossing te tonen. Teruggaan naar een vraag zet haar onthulling terug.
 
-Bij **Kerst wereldwijd** staan de antwoordmogelijkheden op het scherm; de bonusvraag heeft geen keuzes. In **Wie zei het: Trump of een tekenfilmfiguur?** raad je wie het Engelse citaat uitsprak. Bij **Vul de Boma-quote aan** staat het begin van de quote op het scherm en onthul je daarna het vervolg. Bij **Stop de banden** dienen de titels en citaten als geheugensteuntjes voor de presentator; de app speelt zelf geen fragmenten af. Zorg zelf voor het audio- en videomateriaal en speel het apart af. De notities vermelden aanwijzingen, waaronder een bonuspunt voor een spontaan adje en de keuze van het beste accent.
+Bij **Stop de banden** speel je de fragmenten zelf apart af; de app levert geen audio. Bij **Raad de opdracht** legt de presentator de opdracht en puntentelling persoonlijk aan de ploegen uit. De opdracht zelf verschijnt nooit op het scherm; deze ronde bestaat uit één stap voor de resultaten.
 
-Leg bij **Raad de opdracht** de opdracht en puntentelling persoonlijk aan de teams uit. De app toont alleen een neutrale melding: de opdracht wordt niet op het scherm ingevuld of onthuld. Deze ronde beslaat één stap; ga daarna met **Volgende vraag** door naar de citatenronde.
+## Lokaal controleren
+
+Controleer de modulesyntaxis met `node --check app.js` (en eventueel `node --check quiz-data.js`). Start de server zoals hierboven en loop in een browser de volgende flow door: ploeg toevoegen, quiz starten, introducties en vragen van alle vijf rondes doorlopen, per ronde scores invullen en onthullen vóór het doorgaan, en de eindstand bekijken. Kijk ook op een smal scherm en met de browserinstelling voor minder beweging. Er is geen geautomatiseerde test- of buildopdracht in deze repository.
