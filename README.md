@@ -19,6 +19,8 @@ Open `http://localhost:8000/` in een browser. Stop de server met Ctrl+C. Er is g
 3. Na de laatste vraag kies je **Naar de resultaten →**. Vul voor *elke* ploeg handmatig de behaalde punten van die ronde in: niet-negatieve hele getallen. Tel eventuele bonuspunten zelf mee. Invoer verandert de zichtbare stand nog niet.
 4. Kies **Onthul de punten ✦** om de punten van deze ronde en de totalen tegelijk te tonen. De decoratieve onthulling vertraagt de leesbare cijfers niet en is uitgeschakeld als de browser minder beweging vraagt. Pas na onthulling wordt **Volgende ronde →** beschikbaar; na ronde vijf kies je **Bekijk de eindstand →**.
 
+Na de vijfde onthulling opent **Bekijk de eindstand →** een apart, schermvullend feestpodium zonder tussenstand-zijbalk. De winnaar staat groot bovenaan, gevolgd door alle ploegen op totaalscore. Bij een gelijke hoogste score worden alle koplopers even groot als winnaar getoond en delen ploegen met gelijke punten dezelfde plaats. De vuurwerkdecoratie bedekt de cijfers niet en verdwijnt bij de browserinstelling voor minder beweging.
+
 Scores worden alleen in de huidige pagina bewaard: opnieuw laden begint opnieuw bij de ploegindeling.
 
 ## Presenteren
@@ -29,4 +31,4 @@ Bij **Stop de banden** speel je de fragmenten zelf apart af; de app levert geen 
 
 ## Lokaal controleren
 
-Controleer de modulesyntaxis met `node --check app.js` (en eventueel `node --check quiz-data.js`). Start de server zoals hierboven en loop in een browser de volgende flow door: ploeg toevoegen, quiz starten, introducties en vragen van alle vijf rondes doorlopen, per ronde scores invullen en onthullen vóór het doorgaan, en de eindstand bekijken. Kijk ook op een smal scherm en met de browserinstelling voor minder beweging. Er is geen geautomatiseerde test- of buildopdracht in deze repository.
+Controleer de modulesyntaxis met `node --check app.js` (en eventueel `node --check quiz-data.js`). Start de server zoals hierboven en loop in een browser de volgende flow door: ploeg toevoegen, quiz starten, introducties en vragen van alle vijf rondes doorlopen, per ronde scores invullen en onthullen vóór het doorgaan, en de eindstand bekijken. Controleer dat de eindstand pas na onthulling van ronde vijf bereikbaar is en test zowel één winnaar als een gedeelde eerste plaats, lange ploegnamen, een smal scherm en de browserinstelling voor minder beweging. De totalen en plaatsen moeten meteen leesbaar zijn. Er is geen geautomatiseerde test- of buildopdracht in deze repository.

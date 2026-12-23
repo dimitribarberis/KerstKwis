@@ -6,20 +6,16 @@ const teamList = $('team-list');
 const addTeam = $('add-team');
 const startQuiz = $('start-quiz');
 const quizScreen = $('quiz-screen');
+const finalScreen = $('final-screen');
+const winnerLabel = $('winner-label');
+const winnerList = $('winner-list');
+const winnerPoints = $('winner-points');
+const finalList = $('final-list');
 const roundIntro = $('round-intro');
 const beginRound = $('begin-round');
-// The intro content is not present in older markup. Supply the agreed IDs
-// here so every round introduction can render without changing index.html.
-const introContent = document.createElement('div');
-introContent.dataset.flowContent = '';
-const introNumber = element('p', '', 'section-label');
-introNumber.id = 'intro-number';
-const introTitle = element('h3', '');
-introTitle.id = 'intro-title';
-const introDescription = element('p', '');
-introDescription.id = 'intro-description';
-introContent.append(introNumber, introTitle, introDescription);
-roundIntro.insertBefore(introContent, beginRound);
+const introNumber = $('intro-number');
+const introTitle = $('intro-title');
+const introDescription = $('intro-description');
 const questionScreen = $('question-screen');
 const roundResults = $('round-results');
 const scoreboardList = $('scoreboard-list');
@@ -83,19 +79,15 @@ function element(tag, text, className) {
 function showPhase(nextPhase) {
   phase = nextPhase;
   setupScreen.hidden = phase !== 'setup';
-  quizScreen.hidden = phase === 'setup';
+  quizScreen.hidden = phase === 'setup' || phase === 'final';
+  finalScreen.hidden = phase !== 'final';
   roundIntro.hidden = phase !== 'intro';
   questionScreen.hidden = phase !== 'question';
-  roundResults.hidden = phase !== 'results' && phase !== 'final';
-  scoreEntry.hidden = phase !== 'results' && phase !== 'final';
-  revealScores.hidden = phase !== 'results';
-  nextRound.hidden = phase !== 'results';
-  if (phase !== 'setup') {
+  roundResults.hidden = phase !== 'results';
+  if (phase !== 'setup' && phase !== 'final') {
     const round = rounds[roundIndex];
-    roundTitle.textContent = phase === 'final' ? 'Eindstand' : round.title;
-    progress.textContent = phase === 'final'
-      ? 'Alle rondes gespeeld'
-      : `Ronde ${roundIndex + 1} van ${rounds.length}`;
+    roundTitle.textContent = round.title;
+    progress.textContent = `Ronde ${roundIndex + 1} van ${rounds.length}`;
     roundTrackFill.style.width = `${((roundIndex + 1) / rounds.length) * 100}%`;
     quizScreen.dataset.round = round.id;
     quizScreen.dataset.phase = phase;
@@ -316,18 +308,37 @@ revealScores.addEventListener('click', () => {
   nextRound.disabled = false;
 });
 
+function renderFinal() {
+  // All totals come from revealed rounds only; tied teams share their rank.
+  const standings = teams.map((team) => ({
+    name: team.name,
+    total: team.points.slice(0, lastRevealedRound + 1).reduce((sum, points) => sum + points, 0),
+  })).sort((a, b) => b.total - a.total);
+  const leaders = standings.filter((team) => team.total === standings[0].total);
+  winnerLabel.textContent = leaders.length === 1 ? 'De winnaar ✦' : 'Gedeelde eerste plaats ✦';
+  winnerList.replaceChildren(...leaders.map((team) => element('h3', team.name, 'winner-name')));
+  winnerPoints.textContent = `${standings[0].total} ${standings[0].total === 1 ? 'punt' : 'punten'} per winnend team`;
+
+  finalList.replaceChildren();
+  let rank = 0;
+  for (const [index, team] of standings.entries()) {
+    if (index === 0 || team.total !== standings[index - 1].total) rank = index + 1;
+    const row = document.createElement('li');
+    if (rank === 1) row.classList.add('final-list__winner');
+    row.append(
+      element('span', `${rank}e plaats`, 'final-list__rank'),
+      element('strong', team.name, 'final-list__name'),
+      element('span', `${team.total} ${team.total === 1 ? 'punt' : 'punten'}`, 'final-list__points'),
+    );
+    finalList.append(row);
+  }
+  showPhase('final');
+}
+
 nextRound.addEventListener('click', () => {
   if (phase !== 'results' || lastRevealedRound !== roundIndex) return;
   if (roundIndex === rounds.length - 1) {
-    showPhase('final');
-    resultsTitle.textContent = 'Eindstand';
-    scoreStatus.textContent = 'Alle rondes gespeeld.';
-    scoreEntry.replaceChildren();
-    const standings = document.createElement('ol');
-    for (const team of [...teams].sort((a, b) => b.points.reduce((sum, p) => sum + p, 0) - a.points.reduce((sum, p) => sum + p, 0))) {
-      standings.append(element('li', `${team.name} — ${team.points.reduce((sum, p) => sum + p, 0)} punten`));
-    }
-    scoreEntry.append(standings);
+    renderFinal();
   } else {
     roundIndex++;
     renderIntro();
