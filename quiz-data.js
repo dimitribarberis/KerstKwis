@@ -53,6 +53,13 @@ export const rounds = [
       { prompt: 'Hallo wat kost hier watermeloen', answer: '', note: 'Meme: speel het fragment apart af.' },
       { prompt: 'Bij de Lidl gekocht', answer: '', note: 'Meme: speel het fragment apart af.' },
       { prompt: 'Which one of yas took a shit in the toilet, disgusting', answer: '', note: 'Meme: speel het fragment apart af; het beste accent wint.' },
+      { prompt: 'Ik rij een volkswage een golf, gewone versnelling ...', answer: '', note: 'Meme: speel het fragment apart af.' },
+      { prompt: 'Wasmachine mevrouw', answer: '', note: 'Meme: speel het fragment apart af.' },
+      { prompt: 'Kibbeling van de kip', answer: '', note: 'Meme: speel het fragment apart af.' },
+      { prompt: 'Jonge frau nicht so shnell', answer: '', note: 'Meme: speel het fragment apart af.' },
+      { prompt: 'Wat eten we vanavond', answer: '', note: 'Meme: speel het fragment apart af.' },
+      { prompt: 'Eerste indruk is romig, soort van', answer: '', note: 'Meme: speel het fragment apart af.' },
+      { prompt: 'Robert de alcoholieker', answer: '', note: 'Meme: speel het fragment apart af.' },
       { prompt: 'OHL we zitten goe int spel', answer: '', note: 'Liedje: speel het fragment apart af (voor Gert).' },
       { prompt: 'Adje voor de sfeer', answer: '', note: 'Liedje: speel het fragment apart af; geef een bonuspunt als een ploeggenoot spontaan een adje trekt.' },
       { prompt: 'Onze bok is dood', answer: '', note: 'Liedje: speel het fragment apart af.' },
@@ -63,10 +70,10 @@ export const rounds = [
   },
   {
     id: 'outdoor-objective',
-    title: 'Buitenopdracht',
+    title: 'Raad de opdracht',
     items: [
       {
-        prompt: 'De presentator legt de buitenopdracht en de puntentelling mondeling uit.',
+        prompt: 'De presentator legt de ronde Raad de opdracht en de puntentelling mondeling uit.',
         answer: '',
         note: 'De opdracht verschijnt niet op het scherm.',
       },
