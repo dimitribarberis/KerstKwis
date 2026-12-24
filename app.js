@@ -39,6 +39,7 @@ const questionVideo = $('question-video');
 const note = $('note');
 const answerArea = $('answer-area');
 const answer = $('answer');
+const answerMedia = $('answer-media');
 const prevButton = $('prev-button');
 const nextButton = $('next-button');
 
@@ -212,6 +213,7 @@ function renderQuestion() {
   promptReveal.setAttribute('aria-expanded', 'false');
   promptReveal.setAttribute('aria-disabled', 'false');
   answer.textContent = hasAnswer ? item.answer : '';
+  answerMedia.replaceChildren();
   answerArea.hidden = true;
   choices.replaceChildren();
   for (const choice of hasChoices ? item.choices : []) {
@@ -270,6 +272,15 @@ function renderQuestionVideo(item) {
 
 promptReveal.addEventListener('click', () => {
   if (phase !== 'question' || promptReveal.hidden || !answerArea.hidden) return;
+  const { answerGif } = rounds[roundIndex].items[itemIndex];
+  if (answerGif) {
+    const image = document.createElement('img');
+    image.className = 'answer-gif';
+    image.alt = '';
+    image.addEventListener('error', () => image.remove(), { once: true });
+    image.src = answerGif;
+    answerMedia.append(image);
+  }
   answerArea.hidden = false;
   promptReveal.setAttribute('aria-expanded', 'true');
   promptReveal.setAttribute('aria-disabled', 'true');

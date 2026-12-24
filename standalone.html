@@ -335,6 +335,13 @@ main { flex: 1; padding-bottom: 1rem; }
   white-space: pre-line;
 }
 
+.answer-gif {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  margin-top: .85rem;
+}
+
 .quiz-controls {
   display: flex;
   justify-content: space-between;
@@ -686,7 +693,7 @@ const rounds = [
   },
   {
     id: 'songs-en-memes',
-    title: 'Stop de band',
+    title: 'Stop de banden',
     items: [
       { prompt: 'Liam hast du kakka in der hosen', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/sgzdsSbHpc0' },
       { prompt: 'Hallo wat kost hier watermeloen', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/vTZCk9ohC8w' },
@@ -699,8 +706,8 @@ const rounds = [
       { prompt: 'Wat eten we vanavond', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/8w8sxtakz7E' },
       { prompt: 'Eerste indruk is romig, soort van', answer: '', youtubeUrl: 'https://www.youtube.com/shorts/GXxvlKif_kw' },
       { prompt: 'Robert de alcoholieker', answer: '', youtubeUrl: 'https://www.youtube.com/watch?v=XObBJtripoQ&t=240s' },
-      { prompt: 'OHL we zitten goe int spel', answer: '', note: 'Liedje: speel het fragment apart af.' },
-      { prompt: 'Adje voor de sfeer', answer: '', note: 'Liedje: speel het fragment apart af.' },
+      { prompt: 'OHL we zitten goe int spel', answer: '', note: 'Liedje: speel het fragment apart af (voor Gert).' },
+      { prompt: 'Adje voor de sfeer', answer: '', note: 'Liedje: speel het fragment apart af; geef een bonuspunt als een ploeggenoot spontaan een adje trekt.' },
       { prompt: 'Onze bok is dood', answer: '', note: 'Liedje: speel het fragment apart af.' },
       { prompt: 'Blauwe geschelpte', answer: '', note: 'Liedje: speel het fragment apart af.' },
       { prompt: 'Io Vivat', answer: '', note: 'Liedje: speel het fragment apart af.' },
@@ -740,14 +747,14 @@ const rounds = [
     id: 'boma-quotes',
     title: 'Vul de Boma-quote aan',
     items: [
-      { prompt: 'Ge zijt dus ook nog', answer: 'nen humorist' },
-      { prompt: 'Reageert gij hier nu niet', answer: 'een klein Beke te caloriek zeg' },
-      { prompt: 'Ge zijt een brave pee', answer: 'maar ge zakt terug in mijn achting' },
-      { prompt: 'Soms vraagt ge u dan af eh, Is dit het nu, is dit het nu', answer: 'mijn leven' },
-      { prompt: 'Khad u ni herkend', answer: 'me u kleren aan' },
-      { prompt: 'Ik doe u een proces aan', answer: 'wegens lastige eerroof' },
-      { prompt: 'Eerst het spel en dan de dorst', answer: 'en daarna een Bomaworst' },
-      { prompt: 'Ge hebt mij diep', answer: 'gedesillusioneerd' },
+      { prompt: 'Ge zijt dus ook nog', answer: 'nen humorist', answerGif: 'https://media1.tenor.com/m/Pmgi7KC-iIUAAAAd/fcdk-boma.gif' },
+      { prompt: 'Reageert gij hier nu niet', answer: 'een klein Beke te caloriek zeg', answerGif: 'https://media1.tenor.com/m/HEv0y1PX-CQAAAAd/fcdk-boma.gif' },
+      { prompt: 'Ge zijt een brave pee', answer: 'maar ge zakt terug in mijn achting', answerGif: 'https://media1.tenor.com/m/pvPi8TbGBrsAAAAC/fcdk-loser.gif' },
+      { prompt: 'Soms vraagt ge u dan af eh, Is dit het nu, is dit het nu', answer: 'mijn leven', answerGif: 'https://media1.tenor.com/m/tzE8z_1gwyQAAAAd/fc-de-kampioenen-mijn-leven.gif' },
+      { prompt: 'Khad u ni herkend', answer: 'me u kleren aan', answerGif: 'https://media1.tenor.com/m/2UddIxSTYEQAAAAC/fcdk-boma.gif' },
+      { prompt: 'Ik doe u een proces aan', answer: 'wegens lastige eerroof', answerGif: 'https://media1.tenor.com/m/CQakHUKIhJwAAAAd/fcdk-boma.gif' },
+      { prompt: 'Eerst het spel en dan de dorst', answer: 'en daarna een Bomaworst', answerGif: 'https://media1.tenor.com/m/xQzdB__9fWAAAAAd/fcdk-boma.gif' },
+      { prompt: 'Ge hebt mij diep', answer: 'gedesillusioneerd', answerGif: 'https://media1.tenor.com/m/XSzKVpPmjQgAAAAd/fcdk2-fcdk.gif' },
     ],
   },
 ];
@@ -792,6 +799,7 @@ const questionVideo = $('question-video');
 const note = $('note');
 const answerArea = $('answer-area');
 const answer = $('answer');
+const answerMedia = $('answer-media');
 const prevButton = $('prev-button');
 const nextButton = $('next-button');
 
@@ -965,6 +973,7 @@ function renderQuestion() {
   promptReveal.setAttribute('aria-expanded', 'false');
   promptReveal.setAttribute('aria-disabled', 'false');
   answer.textContent = hasAnswer ? item.answer : '';
+  answerMedia.replaceChildren();
   answerArea.hidden = true;
   choices.replaceChildren();
   for (const choice of hasChoices ? item.choices : []) {
@@ -1023,6 +1032,15 @@ function renderQuestionVideo(item) {
 
 promptReveal.addEventListener('click', () => {
   if (phase !== 'question' || promptReveal.hidden || !answerArea.hidden) return;
+  const { answerGif } = rounds[roundIndex].items[itemIndex];
+  if (answerGif) {
+    const image = document.createElement('img');
+    image.className = 'answer-gif';
+    image.alt = '';
+    image.addEventListener('error', () => image.remove(), { once: true });
+    image.src = answerGif;
+    answerMedia.append(image);
+  }
   answerArea.hidden = false;
   promptReveal.setAttribute('aria-expanded', 'true');
   promptReveal.setAttribute('aria-disabled', 'true');
@@ -1247,6 +1265,7 @@ nextRound.addEventListener('click', () => {
               <section id="answer-area" class="answer-area" aria-label="Antwoord" aria-live="polite" hidden>
                 <p class="section-label">Het antwoord</p>
                 <p id="answer" class="answer-text"></p>
+                <div id="answer-media"></div>
               </section>
               <nav class="quiz-controls" aria-label="Vragen in deze ronde">
                 <button id="prev-button" class="button button--secondary" type="button" disabled>← Vorige vraag</button>
